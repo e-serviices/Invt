@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation au mariage d'Ahmed et Afia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cairo:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-main: #c5a059;
+            --gold-dark: #9A7B3E;
+            --charcoal: #222222;
+            --border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f2efe9; 
+            color: var(--charcoal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .invitation-container {
+            background: #ffffff;
+            max-width: 520px;
+            width: 100%;
+            border-radius: 2px;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            position: relative;
+            padding: 24px;
+        }
+
+        .art-frame {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid var(--gold-main);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .art-frame-inner {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+        }
+
+        .art-frame::before, .art-frame::after, .art-frame-inner::before, .art-frame-inner::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--gold-main);
+        }
+        
+        .art-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .art-frame::after { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .art-frame-inner::before { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .art-frame-inner::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        .invitation-header-image {
+            width: 100%;
+            height: 250px;
+            background-color: #f7f4ee;
+            background-image: linear-gradient(to bottom, rgba(255,255,255,0) 40%, rgba(255,255,255,1) 100%), 
+                              url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-content {
+            padding: 15px 25px 35px 25px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .ornament-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: var(--gold-main);
+            opacity: 0.6;
+            font-size: 0.6rem;
+        }
+        .ornament-line::before, .ornament-line::after {
+            content: '';
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-main));
+            margin: 0 15px;
+        }
+        .ornament-line::after {
+            background: linear-gradient(to left, transparent, var(--gold-main));
+        }
+
+        .welcome-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555555;
+            font-weight: 300;
+            margin-top: 15px;
+        }
+
+        /* Nouvelle classe de police ultra-classe pour les mariés */
+        .names-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4.2rem;
+            font-weight: 500;
+            margin: 5px 0;
+            color: var(--gold-main);
+            line-height: 1.1;
+            text-shadow: 0px 1px 1px rgba(0,0,0,0.05);
+        }
+        
+        .ampersand {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            display: block;
+            margin: -5px 0;
+            font-weight: 300;
+        }
+
+        .details-box {
+            border-top: 1px dashed var(--border-color);
+            border-bottom: 1px dashed var(--border-color);
+            padding: 20px 10px;
+            margin: 35px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 18px 0;
+            font-size: 1rem;
+        }
+
+        .detail-icon {
+            color: var(--gold-main);
+            font-size: 1.1rem;
+            width: 30px;
+            text-align: center;
+            margin-right: 20px;
+            opacity: 0.9;
+        }
+
+        .detail-text {
+            color: #444444;
+            font-weight: 300;
+        }
+
+        .detail-text strong {
+            color: var(--gold-dark);
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .maps-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--charcoal);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 0px; 
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--charcoal);
+        }
+
+        .maps-button i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .maps-button:hover {
+            background: transparent;
+            color: var(--charcoal);
+        }
+
+        .no-photo-note {
+            font-size: 0.85rem;
+            color: #999999;
+            margin-top: 40px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .no-photo-note i {
+            color: #cc8888;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        <div class="art-frame">
+            <div class="art-frame-inner"></div>
+        </div>
+
+        <div class="invitation-header-image"></div>
+
+        <div class="card-content">
+            <div class="ornament-line">✦</div>
+
+            <div class="welcome-text">
+                C’est avec joie et bonheur que l'on vous invite à célébrer le mariage de :
+            </div>
+
+            <div class="names-title">
+                Ahmed Chahboune
+                <span class="ampersand">&</span>
+                Afia Khabouza
+            </div>
+
+            <div class="welcome-text">
+                Si Dieu le veut :
+            </div>
+
+            <div class="details-box">
+                <div class="detail-row">
+                    <i class="fa-regular fa-calendar-check detail-icon"></i>
+                    <div class="detail-text"><strong>Date :</strong> Vendredi 19 juin 2026</div>
+                </div>
+                <div class="detail-row">
+                    <i class="fa-regular fa-clock detail-icon"></i>
+                    <div class="detail-text"><strong>Heure :</strong> 17:00</div>
+                </div>
+                <div class="detail-row">
+                    <i class="fa-solid fa-location-dot detail-icon"></i>
+                    <div class="detail-text"><strong>Lieu :</strong> Salle des fêtes Sahel, Ouled Brahim, Hammedi, Boumerdes</div>
+                </div>
+            </div>
+
+            <div class="welcome-text" style="color: var(--gold-dark); font-weight: 400; font-size: 1.15rem;">
+                Votre présence complètera notre joie. Soyez les bienvenus.
+            </div>
+
+            <a href="https://maps.app.goo.gl/9uPVgLjoC8d6qoXQ8" target="_blank" class="maps-button">
+                Afficher le plan sur Google Maps <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+
+            <div class="no-photo-note">
+                <i class="fa-solid fa-camera-rotate"></i> Nous vous demandons de ne pas prendre de photos dans la salle
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
